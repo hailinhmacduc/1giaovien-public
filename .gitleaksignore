@@ -1,0 +1,4 @@
+# SHA-256 checksums of the public OCR model tokenizer, including its test fixtures.
+apps/worker/test/sgk-visual-consensus.test.ts:generic-api-key:159
+apps/worker/test/open-source-visual-ocr.test.ts:generic-api-key:16
+apps/worker/src/textbooks/open-source-visual-ocr.ts:generic-api-key:12

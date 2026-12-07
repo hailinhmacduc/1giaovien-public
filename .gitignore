@@ -1,0 +1,21 @@
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+*.log
+.DS_Store
+.worktrees/
+apps/worker/.ocr-models/
+tools/sgk-ocr-sidecar/target/
+
+# Playwright E2E (apps/web) — local session cookies + run artifacts, never committed.
+apps/web/.e2e/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+apps/web/output/
+
+# Local browser QA screenshots (synthetic account only).
+/.e2e/

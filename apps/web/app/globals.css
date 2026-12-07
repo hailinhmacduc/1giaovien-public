@@ -1,0 +1,1306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand scale — 1giaovien DESIGN-SYSTEM tokens */
+  --brand-50: #eef2fe;
+  --brand-100: #dbe4fd;
+  --brand-200: #b7c9fb;
+  --brand-300: #8ea9f9;
+  --brand-400: #5f85f8;
+  --brand-500: #3569f6;
+  --brand-600: #2450d6;
+  --brand-700: #1c3fac;
+  --brand-800: #172f80;
+  --brand-900: #13235c;
+
+  /* Ink (text) scale */
+  --ink-50: #f7f8fa;
+  --ink-100: #eceef2;
+  --ink-300: #c5cad4;
+  --ink-500: #8a91a3;
+  --ink-700: #4a5164;
+  --ink-900: #171a23;
+
+  /* Canvas (surface/background) scale — warm cream per the blue-gold kit.
+     50 stays crisp white for cards; 100 is the warm page background. */
+  --canvas-50: #ffffff;
+  --canvas-100: #fbf7ef;
+  --canvas-200: #f3eadd;
+  --canvas-300: #ece0cd;
+
+  /* Gold (Đông Sơn accent) scale — from the UI kit tokens */
+  --gold-900: #8d5412;
+  --gold-800: #a96b1b;
+  --gold-700: #c98527;
+  --gold-600: #e0a642;
+  --gold-500: #f2c568;
+  --gold-400: #f8d98d;
+  --gold-300: #ffe9b5;
+  --gold-200: #fff1d1;
+  --gold-100: #fff8e9;
+
+  /* Jade secondary */
+  --jade-800: #0e544d;
+  --jade-700: #12675e;
+  --jade-600: #188071;
+
+  /* Cream aliases (warm surfaces) */
+  --cream-50: #fffcf7;
+  --cream-100: #fff8ee;
+  --cream-200: #f8ecdd;
+
+  /* Warm borders + shadows + culture gradients */
+  --border-soft: rgba(172, 107, 28, 0.18);
+  --border-gold: rgba(202, 133, 38, 0.42);
+  --shadow-soft: 0 8px 30px rgba(82, 42, 15, 0.08);
+  --shadow-card: 0 2px 12px rgba(72, 38, 18, 0.07);
+  --gold-gradient: linear-gradient(135deg, #8d5412 0%, #e7af4d 32%, #fff1b8 52%, #cf8a2a 73%, #8a4c0c 100%);
+  --hero-gradient: linear-gradient(135deg, #1a53d8 0%, #1b46b3 45%, #12327f 100%);
+}
+
+body {
+  background-color: var(--canvas-100);
+  color: var(--ink-900);
+}
+
+/* Login split-screen — Vietnamese visual direction.
+   The layout is assembled from semantic UI and supplied motif assets rather
+   than a flattened mockup so the form remains accessible and responsive. */
+.login-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: #fcfaf7;
+}
+
+.login-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #0f4ae5 0%, #0c3cb7 64%, #0a2f94 100%);
+}
+
+.login-hero::before {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 9.5rem;
+  content: "";
+  background: linear-gradient(180deg, rgba(5, 33, 121, 0) 0%, rgba(4, 30, 108, 0.58) 100%);
+}
+
+.login-hero-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 4vw, 4.5rem) 1.5rem;
+}
+
+.login-hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.login-hero-logo {
+  width: auto;
+  height: clamp(2.25rem, 3.2vw, 3.25rem);
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.login-mobile-pricing {
+  display: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-motif,
+.login-auth-motif {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+}
+
+.login-motif-drum {
+  top: -20rem;
+  right: -18rem;
+  width: min(35vw, 33rem);
+  height: auto;
+  opacity: 0.07;
+  transform: rotate(8deg);
+}
+
+.login-motif-bird {
+  top: 2rem;
+  right: 0.5rem;
+  width: clamp(7rem, 10vw, 10rem);
+  height: auto;
+  opacity: 0.48;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 6px 12px rgba(242, 193, 75, 0.12));
+}
+
+.login-motif-lotus {
+  bottom: -7rem;
+  left: -4.5rem;
+  width: clamp(11rem, 17vw, 17rem);
+  height: auto;
+  opacity: 0.3;
+}
+
+.login-hero-content {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem 0 1.25rem;
+}
+
+.login-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 42rem;
+  padding-left: clamp(0rem, 6vw, 7.5rem);
+}
+
+.login-copy h1 {
+  max-width: 38rem;
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-be-vietnam), "Be Vietnam Pro", Inter, sans-serif;
+  font-size: clamp(2.45rem, 3.65vw, 4.55rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.login-copy-statement {
+  display: inline-block;
+  margin: 0.7rem 0 0;
+  border-bottom: 3px solid #f2c14b;
+  padding-bottom: 0.18rem;
+  color: #f2c14b;
+  font-family: var(--font-be-vietnam), "Be Vietnam Pro", Inter, sans-serif;
+  font-size: clamp(1.55rem, 2.05vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.login-copy-description {
+  max-width: 39rem;
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(0.98rem, 1.15vw, 1.15rem);
+  line-height: 1.62;
+}
+
+.login-visual {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 48rem);
+  margin: 0 auto;
+}
+
+.login-visual-art {
+  position: relative;
+  aspect-ratio: 906 / 320;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.5rem;
+  background: #1854cf;
+  box-shadow: 0 2rem 3.5rem rgba(3, 23, 96, 0.28);
+}
+
+.login-visual-image {
+  z-index: 1;
+  border-radius: inherit;
+  object-fit: contain;
+  object-position: center;
+}
+
+.login-feature-row {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+}
+
+.login-feature-row > div {
+  min-height: 5.6rem;
+  border: 1px solid rgba(15, 42, 122, 0.05);
+  border-radius: 1.1rem;
+  padding: 0.85rem 0.8rem;
+  box-shadow: 0 0.65rem 1.3rem rgba(6, 35, 117, 0.2);
+}
+
+.login-feature-row > div > span:first-child {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.95rem;
+}
+
+.login-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem 0 0;
+}
+
+.login-values > div {
+  min-width: 0;
+}
+
+.login-value-title {
+  color: #fff;
+}
+
+.login-value-description {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.login-auth-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem clamp(1rem, 4vw, 5rem);
+  background: #fcfaf7;
+}
+
+.login-auth-motif {
+  z-index: -1;
+  opacity: 0.1;
+}
+
+.login-auth-motif-drum {
+  top: -11rem;
+  right: -8rem;
+  width: clamp(16rem, 27vw, 28rem);
+  height: auto;
+  transform: rotate(8deg);
+}
+
+.login-auth-motif-lotus {
+  right: -7rem;
+  bottom: -13rem;
+  width: clamp(16rem, 27vw, 27rem);
+  height: auto;
+  opacity: 0.08;
+}
+
+.login-auth-motif-bird {
+  top: 1.75rem;
+  left: -3.5rem;
+  width: clamp(8rem, 12vw, 12rem);
+  height: auto;
+  opacity: 0.05;
+  transform: rotate(5deg);
+}
+
+.login-auth-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 35.5rem;
+}
+
+.login-card {
+  width: 100%;
+  border: 1px solid rgba(223, 228, 236, 0.8);
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 2.6vw, 2.75rem);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1.25rem 3.45rem rgba(15, 42, 122, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.login-card-mark {
+  width: 3.65rem;
+  height: 3.65rem;
+}
+
+.login-card-header h2 {
+  margin-top: 1.1rem;
+  color: #121b3a;
+  font-family: var(--font-be-vietnam), "Be Vietnam Pro", Inter, sans-serif;
+  font-size: clamp(1.7rem, 2.35vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.login-card-header p {
+  max-width: 30rem;
+  margin-top: 0.7rem;
+  color: #7c859a;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.login-card .login-google-button {
+  height: 3.25rem;
+  margin-top: 1.6rem;
+  border-color: #d9dee8;
+  border-radius: 0.65rem;
+  color: #121b3a;
+  background: #fff;
+}
+
+.login-card .login-google-button:hover {
+  border-color: #8ea9f9;
+  background: #f4f7ff;
+}
+
+.login-card .login-divider {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #7c859a;
+}
+
+.login-card .login-field {
+  gap: 0.45rem;
+  color: #27304a;
+}
+
+.login-card .login-field input {
+  height: 3.25rem;
+  border-color: #d9dee8;
+  border-radius: 0.65rem;
+}
+
+.login-card .login-field input:focus {
+  border-color: #3569f6;
+  box-shadow: 0 0 0 3px rgba(53, 105, 246, 0.12);
+}
+
+.login-card .login-form {
+  gap: 1.15rem;
+}
+
+.login-card .login-form > button[type="submit"] {
+  height: 3.25rem;
+  border-radius: 0.65rem;
+  background: #1f5cf2;
+  box-shadow: 0 0.65rem 1.25rem rgba(31, 92, 242, 0.2);
+}
+
+.login-card .login-form > button[type="submit"]:hover {
+  background: #174bd0;
+}
+
+.login-card .login-footer {
+  margin-top: 1.5rem;
+  color: #4a5164;
+}
+
+.login-security-note {
+  margin-top: 1.2rem !important;
+  color: #7c859a;
+}
+
+@media (min-width: 768px) {
+  .login-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(24rem, 0.94fr);
+  }
+
+  .login-hero {
+    min-height: 100dvh;
+  }
+
+  .login-auth-panel {
+    min-height: 100dvh;
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-page {
+    grid-template-columns: minmax(0, 1.08fr) minmax(30rem, 0.92fr);
+  }
+
+  .login-hero-shell {
+    padding-right: clamp(2.25rem, 4vw, 4.5rem);
+    padding-left: clamp(2.25rem, 4vw, 4.5rem);
+  }
+
+  .login-auth-panel {
+    justify-content: flex-start;
+    padding-right: clamp(2.5rem, 6vw, 7rem);
+    padding-left: clamp(2.5rem, 6vw, 7rem);
+  }
+
+  .login-auth-content {
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+  .login-hero-shell {
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+
+  .login-copy {
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .login-copy h1,
+  .login-copy-description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .login-visual-art {
+    aspect-ratio: 906 / 320;
+    height: auto;
+  }
+
+  .login-feature-row {
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+
+  .login-feature-row > div {
+    min-height: 4.25rem;
+    gap: 0.5rem;
+    border-radius: 0.9rem;
+    padding: 0.55rem;
+  }
+
+  .login-feature-row > div > span:first-child {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+  }
+
+  .login-feature-row > div > span:first-child svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .login-feature-row > div > span:last-child > span:first-child {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .login-feature-row > div > span:last-child > span:last-child {
+    margin-top: 0.15rem;
+    font-size: 0.66rem;
+    line-height: 1.2;
+  }
+
+  .login-auth-panel {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 768px) {
+  .login-copy h1 {
+    font-size: clamp(2rem, 4.2vw, 2.8rem);
+  }
+
+  .login-copy-statement {
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  }
+
+  .login-copy-description {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .login-visual-art {
+    aspect-ratio: 906 / 320;
+    height: auto;
+  }
+
+  .login-feature-row,
+  .login-values {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .login-hero {
+    display: none;
+  }
+
+  .login-auth-panel {
+    min-height: 100dvh;
+    padding: 1rem;
+  }
+
+  .login-auth-motif-drum {
+    top: -5rem;
+    right: -8rem;
+    width: 22rem;
+    opacity: 0.1;
+  }
+
+  .login-auth-motif-lotus {
+    right: -8rem;
+    bottom: -8rem;
+    width: 24rem;
+    opacity: 0.08;
+  }
+
+  .login-auth-content {
+    max-width: 32rem;
+  }
+
+  .login-card {
+    border-radius: 1.25rem;
+    padding: 1.35rem 1rem 1.45rem;
+  }
+
+  .login-card-header h2 {
+    font-size: clamp(1.65rem, 7vw, 2rem);
+  }
+
+  .login-card-header p {
+    font-size: 0.88rem;
+  }
+
+  .login-card .login-google-button {
+    margin-top: 1.25rem;
+  }
+
+  .login-card .login-divider {
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .login-card .login-form {
+    gap: 1rem;
+  }
+
+  .login-security-note {
+    margin-top: 0.9rem !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 900px) {
+  .login-hero-shell {
+    padding-top: 1.35rem;
+    padding-bottom: 1rem;
+  }
+
+  .login-hero-content {
+    gap: 0.7rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .login-copy h1 {
+    font-size: clamp(2.45rem, 3.2vw, 3.8rem);
+  }
+
+  .login-copy-description {
+    margin-top: 0.65rem;
+    font-size: 0.98rem;
+  }
+
+  .login-visual-art {
+    aspect-ratio: 906 / 320;
+    height: auto;
+  }
+
+  .login-feature-row {
+    margin-top: 0.7rem;
+  }
+
+  .login-feature-row > div {
+    min-height: 4.95rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .login-values {
+    padding-top: 0.7rem;
+  }
+
+  .login-values .login-value-description {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .login-auth-panel {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .login-card {
+    padding-top: 1.65rem;
+    padding-bottom: 1.65rem;
+  }
+
+  .login-card-header h2 {
+    margin-top: 0.85rem;
+    font-size: 1.95rem;
+  }
+
+  .login-card-header p {
+    margin-top: 0.45rem;
+  }
+
+  .login-card .login-google-button {
+    margin-top: 1.15rem;
+  }
+
+  .login-card .login-divider {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .login-card .login-form {
+    gap: 0.85rem;
+  }
+
+  .login-card .login-footer {
+    margin-top: 1rem;
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 760px) {
+  .login-values {
+    display: none;
+  }
+
+  .login-visual-art {
+    aspect-ratio: 906 / 320;
+    height: auto;
+  }
+
+  .login-feature-row {
+    margin-top: 0.55rem;
+  }
+
+  .login-card {
+    padding-top: 1.15rem;
+    padding-bottom: 1.15rem;
+  }
+
+  .login-card-mark {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .login-card-header h2 {
+    margin-top: 0.55rem;
+    font-size: 1.7rem;
+  }
+
+  .login-card-header p {
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+  }
+
+  .login-card .login-google-button {
+    height: 2.8rem;
+    margin-top: 0.75rem;
+  }
+
+  .login-card .login-divider {
+    margin-top: 0.7rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .login-card .login-field input,
+  .login-card .login-form > button[type="submit"] {
+    height: 2.8rem;
+  }
+
+  .login-card .login-form {
+    gap: 0.65rem;
+  }
+
+  .login-card .login-footer {
+    margin-top: 0.6rem;
+  }
+
+  .login-security-note {
+    margin-top: 0.55rem !important;
+  }
+}
+
+/* One-shot border pulse for the lesson editor's quality-inspector "jump to
+   block" affordance (MOTION-UX) — applied/removed imperatively by
+   components/editor/lesson-editor.tsx, never left looping. */
+@keyframes pulse-border-once {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(53, 105, 246, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 4px rgba(53, 105, 246, 0.35);
+  }
+}
+
+.pulse-border-once {
+  animation: pulse-border-once 700ms ease-out 1;
+}
+
+/* Screen/tab transition (MOTION-UX): the new content fades + rises a few px into
+   place when a route swaps, so switching features/tabs feels smooth instead of
+   an instant pop. Applied via components/page-transition.tsx, which remounts the
+   subtree on the relevant route change so this one-shot animation replays. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fill-mode `backwards`, NEVER `both`/`forwards`: keeping the last keyframe
+   leaves `transform: translateY(0)` on this wrapper forever, which makes it the
+   containing block of every `position: fixed` dialog inside teacher pages — the
+   "Xóa giáo án?" confirmation then opened mid-page, off-screen. */
+.page-transition {
+  animation: page-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+
+@keyframes student-drawer-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes student-drawer-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.student-drawer-panel {
+  animation: student-drawer-panel-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.student-drawer-backdrop {
+  animation: student-drawer-backdrop-in 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+
+  .student-drawer-panel,
+  .student-drawer-backdrop {
+    animation: none;
+  }
+}
+
+/* Read mode: keep the generated lesson visually closer to a usable document
+   than to a dense data-entry form. Activity tables own their overflow so the
+   surrounding page never becomes wider than the viewport. */
+.lesson-document-preview {
+  color: var(--ink-900);
+}
+
+.lesson-document-preview__section + .lesson-document-preview__section {
+  border-top: 1px solid var(--canvas-200);
+  padding-top: 2rem;
+}
+
+.lesson-document-preview__activity table th {
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .lesson-document-preview {
+    border-radius: 1rem;
+    padding: 1.25rem;
+  }
+
+  .lesson-document-preview__activity {
+    margin-inline: -0.25rem;
+  }
+}
+
+@media print {
+  /* @page cannot be scoped by a selector, so an unnamed rule here would
+     apply to every print job in the app (worksheets, quizzes, …), not just
+     the timetable. A named page plus `page:` on the timetable's own root
+     keeps the A4-landscape override local to it; browsers that don't
+     support named pages just ignore the declaration and fall back to their
+     default page size, same as before this task. */
+  @page timetable-landscape { size: A4 landscape; margin: 10mm; }
+  .timetable-print-root { page: timetable-landscape; }
+
+  /* Thời khoá biểu: in gọn trong một trang ngang, bỏ mọi thứ không phải lưới. */
+  .timetable-print-root { padding: 0; }
+  .timetable-print-root td { height: auto; }
+
+  /* `min-w-[50rem]` (800px) là thứ giữ cho bảy cột không bị bóp trên màn hình,
+     nhưng khi trình duyệt KHÔNG hiểu @page có tên thì trang in vẫn là A4 dọc,
+     chỉ rộng ~718px — bảng tràn ra ngoài và bị cắt cụt cột Chủ Nhật. Bỏ chặn
+     bề ngang và chuyển sang table-layout cố định thì bảng luôn vừa đúng bề
+     ngang trang, dù ngang hay dọc. */
+  .timetable-print-root table {
+    font-size: 9pt;
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed;
+  }
+
+  /* Không xé một tiết dạy làm đôi qua hai trang, và nếu có sang trang thì hàng
+     tên thứ phải in lại ở đầu trang sau — không có nó, trang hai là một bảng
+     số liệu không đầu đề. */
+  .timetable-print-root thead { display: table-header-group; }
+  .timetable-print-root tr { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Màu nền của ô là thứ phân biệt loại tiết. Không có dòng này thì trình
+     duyệt bỏ hết nền khi in và mọi tiết trông giống hệt nhau. */
+  .timetable-print-root, .timetable-print-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Bóng đổ in ra thành vệt xám bẩn; viền mảnh thì đủ. */
+  .timetable-print-root .shadow-card { box-shadow: none !important; }
+
+  /* Ô trống trên bản in là ô trống — cái viền nét đứt chỉ có nghĩa khi bấm được. */
+  .timetable-print-root td > button { border: 0 !important; }
+
+  /* Kích thước cho GIẤY, không phải cho màn hình. Cỡ chữ và khoảng đệm của
+     bản màn hình làm một tuần tám tiết cao ~623pt, trong khi A4 ngang lề 10mm
+     chỉ còn 538pt — tức là luôn rơi mất hai tiết cuối sang trang hai. Những
+     con số dưới đây kéo một hàng tiết từ ~62pt xuống ~48pt, đủ cho tám tiết
+     cộng hai dải buổi nằm trọn một trang. */
+  .timetable-print-root th,
+  .timetable-print-root td { padding: 1pt 3pt; }
+  .timetable-print-root thead th { padding-block: 3pt; }
+  .timetable-print-root tr[data-testid^="session-row-"] th { padding-block: 2pt; }
+  .timetable-print-root td > div > button,
+  .timetable-print-root td > button {
+    padding: 2.5pt 3pt;
+    line-height: 1.25;
+    gap: 0;
+  }
+  .timetable-print-root td .text-sm { font-size: 7.5pt; }
+  .timetable-print-root td .text-xs,
+  .timetable-print-root td .text-\[0\.6875rem\] { font-size: 6.5pt; }
+  .timetable-print-root th .text-sm { font-size: 7.5pt; }
+  .timetable-print-root th .text-xs { font-size: 6.5pt; }
+
+  /* Dải tiêu đề: giữ lại vì đây là chỗ duy nhất tờ giấy ghi tuần nào và màu
+     nào là gì, nhưng thu nhỏ để không ăn mất chiều cao của lưới. */
+  .timetable-print-root .timetable-grid-header { padding: 4pt 6pt; }
+  .timetable-print-root .timetable-grid-header h2 { font-size: 10pt; }
+  .timetable-print-root .timetable-grid-header p,
+  .timetable-print-root .timetable-grid-header li { font-size: 6.5pt; }
+  .timetable-print-root .timetable-grid-header > div:first-child > span:first-child {
+    height: 16pt; width: 16pt;
+  }
+
+  /* A worksheet is a printable document, not a screenshot of the app. The
+     scoped selector only activates after a ready worksheet preview has
+     rendered, so slide/quiz and ordinary page printing retain their layout. */
+  body:has([data-worksheet-print-root]) * {
+    visibility: hidden !important;
+  }
+
+  body:has([data-worksheet-print-root]) [data-worksheet-print-root],
+  body:has([data-worksheet-print-root]) [data-worksheet-print-root] * {
+    visibility: visible !important;
+  }
+
+  body:has([data-worksheet-print-root]) [data-worksheet-print-root] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .lesson-editor-chrome,
+  .lesson-preview-layout > aside,
+  .app-shell-header,
+  .app-shell-sidebar {
+    display: none !important;
+  }
+
+  .app-shell > div {
+    padding-left: 0 !important;
+  }
+
+  .lesson-preview-layout {
+    display: block !important;
+  }
+
+  .lesson-document-preview {
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .lesson-document-preview__activity table {
+    min-width: 0;
+  }
+}
+
+/* Lesson template library — scoped Đông Sơn visual system. The page keeps the
+   app's existing shell/tokens while using the approved cream, lacquer-red and
+   muted gold treatment for community cards. */
+.lesson-template-library {
+  color: #271714;
+}
+
+.lesson-template-cover--sun {
+  background: #f8dfb4;
+  color: #542f28;
+}
+
+.lesson-template-cover--jade {
+  background: #d9e4d0;
+  color: #31523b;
+}
+
+.lesson-template-cover--sky {
+  background: #dbe7e7;
+  color: #22555b;
+}
+
+.lesson-template-cover--rose {
+  background: #f2d3cb;
+  color: #6a2019;
+}
+
+.lesson-template-cover--ochre {
+  background: #ead8a8;
+  color: #634817;
+}
+
+.lesson-template-cover--violet {
+  background: #e3d7e4;
+  color: #563b63;
+}
+
+.lesson-template-library input[type="search"]::-webkit-search-cancel-button {
+  opacity: .5;
+}
+
+@media (max-width: 639px) {
+  .lesson-template-library {
+    margin-inline: -0.25rem;
+  }
+}
+
+@keyframes progress-shimmer {
+  from {
+    transform: translateX(-55%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Đông Sơn motif watermarks (components/ui/culture.tsx).
+   The artwork ships as greyscale PNG *masks* in /public/motifs, not as colour
+   images: the element paints `currentColor` and the mask carves the motif out
+   of it. That keeps one shared motif set across dashboard and every feature,
+   tints each placement from a Tailwind text-* colour, and — unlike compositing
+   the source PNGs — carries no matte fringe from their cut-out backgrounds. */
+.motif {
+  background-color: currentColor;
+  -webkit-mask-image: var(--motif);
+  mask-image: var(--motif);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Kho tiện ích & dịch vụ: lưới và thẻ co theo bề rộng THẬT của khung chứa,
+   không theo bề rộng màn hình.
+   Lý do: cột nội dung của /store còn phải nhường 320px cho rail bên phải và
+   240px cho sidebar, nên ở màn 1280px mỗi thẻ chỉ rộng ~205px trong khi mọi
+   ngưỡng `sm:` (640px) bên trong thẻ vẫn tưởng mình đang rộng rãi. Hàng nút
+   "Xem chi tiết + Liên hệ/Tải về" đòi ~310px, thẻ chỉ có ~177px, và
+   `overflow-hidden` của thẻ cắt cụt phần thừa nên nút CTA bị mất chữ. */
+.store-main {
+  container-type: inline-size;
+  container-name: store-main;
+}
+
+.store-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container store-main (min-width: 520px) {
+  .store-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container store-main (min-width: 760px) {
+  .store-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container store-main (min-width: 1000px) {
+  .store-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.store-card {
+  container-type: inline-size;
+  container-name: store-card;
+}
+
+/* Ảnh nằm trên tiêu đề khi thẻ hẹp; chỉ chuyển sang ảnh-bên-trái khi phần chữ
+   còn đủ chỗ để đọc. */
+.store-card-body {
+  display: block;
+  min-width: 0;
+}
+
+.store-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+.store-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.store-card-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.store-card-actions > * {
+  width: 100%;
+}
+
+@container store-card (min-width: 300px) {
+  .store-card-body {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+  }
+
+  .store-card-media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 116px;
+  }
+
+  .store-card-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container store-card (min-width: 430px) {
+  .store-card-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .store-card-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .store-card-actions > * {
+    width: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Bottom sheet của Thời khoá biểu (components/timetable/sheet-shell.tsx).
+
+   CỐ Ý KHÔNG dùng fill-mode `both`/`forwards`: giữ khung hình cuối lại nghĩa là
+   giữ `transform: translateY(0)` vĩnh viễn, mà chỉ cần có `transform` là phần tử
+   thành khối chứa cho mọi con cháu `position: fixed`. Đó đúng là lỗi
+   `.page-transition` từng gây ra cho các hộp thoại này. Trạng thái nghỉ của
+   sheet vốn đã là translateY(0) nên không cần fill-mode.
+--------------------------------------------------------------------------- */
+@keyframes timetable-sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.timetable-sheet {
+  animation: timetable-sheet-up 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Từ sm trở lên là thẻ căn giữa, trượt từ đáy lên sẽ vô nghĩa — thay bằng
+   phóng nhẹ từ 96%, đúng kiểu hộp thoại của app native. */
+@keyframes timetable-sheet-zoom {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (min-width: 640px) {
+  .timetable-sheet { animation: timetable-sheet-zoom 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+/* Lớp phủ hiện dần thay vì bật ra đen sì ngay lập tức. */
+@keyframes timetable-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.timetable-overlay {
+  animation: timetable-overlay-in 0.18s ease-out;
+}
+
+/* ---------------------------------------------------------------------------
+   Chuyển chế độ xem Ngày / Tuần / Tháng.
+
+   Đổi view là một vòng đi-về MÁY CHỦ: `router.replace` → server component
+   render lại → query Supabase → trả lưới mới. Nếu không làm gì thì màn hình
+   đứng im vài trăm mili-giây rồi nội dung mới nhảy vào — đó chính là cái
+   "giật" người dùng thấy, và không hoạt ảnh nào chữa được nếu chỉ tô lên
+   phần cuối. Cách chữa gồm hai vế:
+
+   1. Trong lúc chờ: GIỮ NGUYÊN lưới cũ, chỉ làm nhạt và chặn thao tác. Không
+      bao giờ để trống màn hình. `isPending` của React transition lo phần này.
+   2. Khi lưới mới tới: cho nó trôi lên một quãng ngắn rồi hiện ra.
+--------------------------------------------------------------------------- */
+@keyframes timetable-view-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.timetable-view {
+  animation: timetable-view-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timetable-print-root[data-pending="true"] .timetable-view {
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timetable-sheet,
+  .timetable-overlay,
+  .timetable-view { animation: none; }
+
+  .timetable-print-root[data-pending="true"] .timetable-view { transition: none; }
+}
+
+/* Bản in không được dính hoạt ảnh lẫn trạng thái mờ. */
+@media print {
+  .timetable-sheet,
+  .timetable-overlay,
+  .timetable-view { animation: none; }
+
+  .timetable-print-root[data-pending="true"] .timetable-view { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Chuyển giữa các chức năng (sidebar → Tạo giáo án, Phiếu học tập, …).
+
+   Khác hẳn ba chế độ xem của Thời khoá biểu: ở đó dữ liệu đã nằm sẵn trong
+   trình duyệt nên đổi được tức thì, còn ở đây trang đích BẮT BUỘC phải lấy dữ
+   liệu từ máy chủ. Vậy nên mục tiêu không phải "tức thì" mà là: phản hồi ngay
+   khi bấm, và không bao giờ chớp một trạng thái vô nghĩa ở giữa.
+--------------------------------------------------------------------------- */
+
+/* 1. Mục vừa bấm sáng lên NGAY, không đợi trang mới về. Cùng diện mạo với mục
+      đang hoạt động (nền brand-50, chữ brand-700, vạch dọc bên trái) để cú bấm
+      có cảm giác đã "ăn" tức khắc. */
+[data-nav-pending] {
+  background-color: var(--brand-50);
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+/* Vạch dọc CHỈ dành cho sidebar. `NavigationLink` còn được dùng ở khối Chức
+   năng của Sổ chủ nhiệm, mà các nút đó không có `position: relative` — đặt vạch
+   tuyệt đối ở đó sẽ neo nhầm vào tổ tiên khác và vẽ ra một vệt xanh lạc chỗ.
+   Khối Chức năng tự lo trạng thái vừa-bấm bằng `.hr-fn-item[data-nav-pending]`
+   trong homeroom.css, theo đúng màu chủ đạo của lớp. */
+nav[aria-label="Điều hướng chính"] [data-nav-pending]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1.5rem;
+  width: 0.25rem;
+  transform: translateY(-50%);
+  border-radius: 0 9999px 9999px 0;
+  background-color: var(--brand-600);
+}
+
+/* 2. Không có khung xương dùng chung cho khu giáo viên — CÓ CHỦ ĐÍCH.
+
+      `PageTransition` khoá hoạt ảnh theo `usePathname()`. Có `loading.tsx` thì
+      Next đổi URL NGAY rồi mới hiện khung xương, nên hoạt ảnh 240ms chạy trên
+      chính khung xương; lúc nội dung thật về, pathname không đổi nữa nên nó bật
+      ra không hoạt ảnh gì. Hoạt ảnh chạy nhầm đối tượng, và cái người dùng thấy
+      là một cú "bụp".
+
+      Bỏ ranh giới đó đi thì trang cũ đứng nguyên cho tới khi nội dung mới sẵn
+      sàng, pathname đổi đúng lúc ấy, và page-enter chạy trên NỘI DUNG THẬT.
+      Phản hồi trong lúc chờ do thanh tiến trình trên đỉnh và mục sidebar sáng
+      lên đảm nhiệm.
+
+      Hai trang nặng (store, so-chu-nhiem/[classId]) vẫn giữ loading.tsx riêng. */

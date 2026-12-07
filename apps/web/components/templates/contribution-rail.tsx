@@ -1,0 +1,24 @@
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, FileCheck2, FileText, Upload } from "../ui/icons.js";
+
+export interface ContributionStats {
+  shared: number;
+  published: number;
+  quotaUsed: number;
+  quotaLimit: number;
+}
+
+export function ContributionRail({ stats, ariaLabel }: { stats?: ContributionStats; ariaLabel?: string }) {
+  const quotaUsed = stats?.quotaUsed ?? 0;
+  const quotaLimit = stats?.quotaLimit ?? 10;
+  return <aside aria-label={ariaLabel} className="flex flex-col gap-4 font-sans">
+    <section className="relative overflow-hidden rounded-2xl border border-canvas-300 bg-canvas-50 p-5 shadow-sm"><Image aria-hidden src="/lesson-template-library/chim-lac-small.webp" alt="" width={260} height={200} className="pointer-events-none absolute -right-2 top-2 h-14 w-20 object-contain opacity-10" /><h2 className="relative text-base font-semibold text-ink-900">Đóng góp tài liệu giáo án</h2><p className="relative mt-2 text-sm leading-6 text-ink-500">Chia sẻ giáo án của bạn để cùng cộng đồng xây dựng kho học liệu hữu ích.</p><div className="relative mt-4 grid gap-2"><Link href="/templates/contributions" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-semibold text-white hover:bg-brand-600"><Upload className="h-4 w-4" aria-hidden="true" /> Chia sẻ giáo án</Link><Link href="/templates/contributions?step=guide" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-canvas-300 bg-canvas-50 px-4 text-sm font-semibold text-ink-700 hover:bg-canvas-100"><FileCheck2 className="h-4 w-4" aria-hidden="true" /> Hướng dẫn chia sẻ</Link></div></section>
+    <section className="rounded-2xl border border-canvas-300 bg-canvas-50 p-5"><h2 className="text-base font-semibold text-ink-900">Quản lý giáo án của bạn</h2><div className="mt-3 grid gap-2"><RailRow icon={FileText} label="Giáo án của bạn" value={stats?.shared ?? 0} href="/templates/contributions?status=all" /><RailRow icon={FileCheck2} label="Đã chia sẻ công khai" value={stats?.published ?? 0} href="/templates/contributions?status=published" /></div><div className="mt-4 rounded-xl bg-brand-50 p-3"><div className="flex items-center justify-between gap-2 text-xs font-semibold text-brand-700"><span>Lượt chia sẻ tháng này</span><span>{quotaUsed}/{quotaLimit}</span></div><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-brand-100"><span className="block h-full rounded-full bg-brand-500 transition-all" style={{ width: `${Math.min(100, quotaLimit > 0 ? (quotaUsed / quotaLimit) * 100 : 0)}%` }} /></div></div></section>
+    <section className="relative overflow-hidden rounded-2xl border border-canvas-300 bg-canvas-50 p-5"><Image aria-hidden src="/lesson-template-library/trong-dong-quarter.webp" alt="" width={512} height={512} className="pointer-events-none absolute -bottom-12 -right-12 h-36 w-36 opacity-[0.06]" /><h2 className="relative text-base font-semibold text-ink-900">Thành tích đóng góp</h2>{stats?.published ? <p className="relative mt-3 text-sm leading-6 text-ink-500">Bạn đã có <span className="font-semibold text-brand-600">{stats.published}</span> giáo án được chia sẻ công khai.</p> : <p className="relative mt-3 text-sm leading-6 text-ink-500">Chưa có giáo án công khai. Hãy chia sẻ giáo án đầu tiên của bạn.</p>}<Link href="/templates/contributions" className="relative mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">Xem đóng góp của bạn <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link></section>
+    <section className="rounded-2xl border border-canvas-300 bg-canvas-50 p-5"><h2 className="text-base font-semibold text-ink-900">Chia sẻ có trách nhiệm</h2><p className="mt-2 text-sm leading-6 text-ink-500">Bạn xem lại quyền sử dụng và dữ liệu cá nhân trước khi chia sẻ. Mỗi tài khoản có tối đa {quotaLimit} lượt chia sẻ mỗi tháng.</p><Link href="/templates/contributions?step=policy" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">Xem quy định cộng đồng <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link></section>
+  </aside>;
+}
+
+function RailRow({ icon: Icon, label, value, href }: { icon: typeof FileCheck2; label: string; value: number; href: string }) { return <Link href={href} className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-canvas-100"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><Icon className="h-4 w-4" aria-hidden="true" /></span><span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink-700">{label}</span><span className="text-sm font-semibold text-brand-600">{value}</span><ArrowRight className="h-4 w-4 text-ink-300" aria-hidden="true" /></Link>; }

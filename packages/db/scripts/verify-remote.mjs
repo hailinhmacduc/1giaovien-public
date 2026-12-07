@@ -1,0 +1,16 @@
+import pg from "pg";
+const c=new pg.Client({connectionString:process.env.DATABASE_URL, ssl:{rejectUnauthorized:false}});
+await c.connect();
+const g=await c.query("select count(*)::int n from grades");
+const s=await c.query("select count(*)::int n from subjects");
+const o=await c.query("select count(*)::int n from curriculum_outcomes");
+const anonGrades=await c.query("select has_table_privilege('anon','grades','SELECT') a");
+const authLp=await c.query("select has_table_privilege('authenticated','lesson_plans','SELECT') s, has_table_privilege('authenticated','lesson_plans','INSERT') i, has_table_privilege('authenticated','lesson_plans','UPDATE') u");
+const svcVer=await c.query("select has_table_privilege('service_role','lesson_plan_versions','INSERT') i");
+const rls=await c.query("select relname from pg_class where relrowsecurity and relnamespace='public'::regnamespace order by relname");
+console.log("grades",g.rows[0].n,"subjects",s.rows[0].n,"outcomes",o.rows[0].n);
+console.log("anon SELECT grades:",anonGrades.rows[0].a);
+console.log("authenticated lesson_plans S/I/U:",authLp.rows[0].s,authLp.rows[0].i,authLp.rows[0].u);
+console.log("service_role versions INSERT:",svcVer.rows[0].i);
+console.log("RLS tables:",rls.rows.map(r=>r.relname).join(","));
+await c.end();

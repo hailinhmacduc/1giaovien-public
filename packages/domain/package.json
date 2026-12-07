@@ -1,0 +1,18 @@
+{
+  "name": "@soanday/domain",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "echo skip"
+  },
+  "dependencies": {
+    "@soanday/ai-contracts": "workspace:*",
+    "csv-parse": "7.0.2",
+    "ioredis": "^5.4.0",
+    "zod": "^3.23.0"
+  }
+}

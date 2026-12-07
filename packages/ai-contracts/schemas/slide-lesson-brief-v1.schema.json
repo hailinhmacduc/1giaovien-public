@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://soanday.example/schemas/slide-lesson-brief-v1.json",
+  "title": "SlideLessonBriefV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "title",
+    "gradeLabel",
+    "subjectLabel",
+    "durationMinutes",
+    "objectives",
+    "focusPoints",
+    "activities",
+    "uncertainties"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "slide-lesson-brief-v1" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "gradeLabel": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 80 },
+        { "type": "null" }
+      ]
+    },
+    "subjectLabel": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 120 },
+        { "type": "null" }
+      ]
+    },
+    "durationMinutes": {
+      "anyOf": [
+        { "type": "integer", "minimum": 1, "maximum": 600 },
+        { "type": "null" }
+      ]
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    },
+    "focusPoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "purpose", "teacherActions", "studentActions", "minutes"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "purpose": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "teacherActions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+          },
+          "studentActions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+          },
+          "minutes": {
+            "anyOf": [
+              { "type": "integer", "minimum": 1, "maximum": 600 },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "message"],
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": ["title", "grade", "subject", "duration", "objectives", "activities"]
+          },
+          "message": { "type": "string", "minLength": 1, "maxLength": 300 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "sourceBytes": 67108864,
+  "pages": 600,
+  "renderPixelsPerPage": 12000000,
+  "renderEdgePixels": 16384,
+  "blocksPerPage": 4000,
+  "blocksPerDocument": 250000,
+  "textBytesPerPage": 262144,
+  "textBytesPerDocument": 16777216,
+  "pageConcurrency": 2,
+  "ocrConcurrency": 1
+}

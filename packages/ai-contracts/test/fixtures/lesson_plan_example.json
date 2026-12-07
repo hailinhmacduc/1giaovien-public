@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "lesson-plan-v1",
+  "metadata": {
+    "title": "Phép cộng trong phạm vi 1000",
+    "grade": 3,
+    "subject": "Toán",
+    "durationMinutes": 90,
+    "educationLevel": "primary",
+    "textbookLabel": "Nguồn minh họa"
+  },
+  "objectives": [
+    {
+      "id": "obj-1",
+      "category": "knowledge_skill",
+      "text": "Thực hiện được phép cộng các số trong phạm vi 1000 theo yêu cầu bài học.",
+      "sourceRefs": ["src-1"]
+    },
+    {
+      "id": "obj-2",
+      "category": "competency",
+      "text": "Trình bày cách làm và hợp tác với bạn trong hoạt động luyện tập.",
+      "sourceRefs": []
+    }
+  ],
+  "preparation": {
+    "teacher": ["Bảng phụ", "Phiếu học tập"],
+    "students": ["Bảng con", "Đồ dùng học Toán"]
+  },
+  "activities": [
+    {
+      "id": "act-1",
+      "title": "Khởi động",
+      "durationMinutes": 10,
+      "objectiveIds": ["obj-2"],
+      "teacherActions": ["Tổ chức trò chơi ôn số có ba chữ số."],
+      "studentActions": ["Tham gia và giải thích câu trả lời."],
+      "expectedProducts": ["Câu trả lời miệng và bảng con."],
+      "assessment": {"method": ["Quan sát"], "evidence": ["Học sinh đọc và phân tích số đúng."]},
+      "resources": ["Bảng con"],
+      "differentiation": {"support": ["Cho gợi ý theo hàng trăm, chục, đơn vị."], "extension": []},
+      "sourceRefs": [],
+      "locked": false
+    },
+    {
+      "id": "act-2",
+      "title": "Hình thành kiến thức",
+      "durationMinutes": 30,
+      "objectiveIds": ["obj-1", "obj-2"],
+      "teacherActions": ["Đưa tình huống phép cộng và hướng dẫn học sinh phân tích cách đặt tính.", "Yêu cầu học sinh nêu quy trình thực hiện."],
+      "studentActions": ["Quan sát, đề xuất cách tính, thực hiện trên bảng con và trao đổi cặp đôi."],
+      "expectedProducts": ["Phép tính được đặt đúng hàng và kết quả chính xác."],
+      "assessment": {"method": ["Quan sát", "Hỏi đáp"], "evidence": ["Học sinh giải thích được thứ tự thực hiện."]},
+      "resources": ["Bảng phụ", "Bảng con"],
+      "differentiation": {"support": ["Dùng bảng giá trị hàng."], "extension": ["Yêu cầu nêu cách kiểm tra kết quả."]},
+      "sourceRefs": ["src-1"],
+      "locked": false
+    },
+    {
+      "id": "act-3",
+      "title": "Luyện tập",
+      "durationMinutes": 30,
+      "objectiveIds": ["obj-1"],
+      "teacherActions": ["Giao bài theo mức độ và quan sát hỗ trợ."],
+      "studentActions": ["Làm bài cá nhân rồi đối chiếu với bạn."],
+      "expectedProducts": ["Phiếu luyện tập hoàn thành."],
+      "assessment": {"method": ["Sản phẩm học tập"], "evidence": ["Số câu đúng và cách trình bày."]},
+      "resources": ["Phiếu học tập"],
+      "differentiation": {"support": ["Giảm số lượng phép tính, thêm khung đặt tính."], "extension": ["Bài toán có lời văn ngắn."]},
+      "sourceRefs": ["src-1"],
+      "locked": false
+    },
+    {
+      "id": "act-4",
+      "title": "Vận dụng và củng cố",
+      "durationMinutes": 20,
+      "objectiveIds": ["obj-1", "obj-2"],
+      "teacherActions": ["Nêu tình huống thực tế và tổng kết cách cộng."],
+      "studentActions": ["Giải quyết tình huống và nêu điều đã học."],
+      "expectedProducts": ["Lời giải tình huống và câu trả lời tổng kết."],
+      "assessment": {"method": ["Hỏi đáp"], "evidence": ["Học sinh lựa chọn phép tính phù hợp và giải thích."]},
+      "resources": [],
+      "differentiation": {"support": [], "extension": []},
+      "sourceRefs": [],
+      "locked": false
+    }
+  ],
+  "assessment": {
+    "duringLesson": ["Quan sát thao tác, câu trả lời và sản phẩm từng hoạt động."],
+    "afterLesson": ["Ghi nhận học sinh cần hỗ trợ thêm ở kỹ năng đặt tính và cộng có nhớ."]
+  },
+  "citations": [
+    {"ref": "src-1", "sourceId": "00000000-0000-0000-0000-000000000001", "chunkId": null, "pageStart": null, "pageEnd": null}
+  ],
+  "assumptions": ["Ví dụ chỉ dùng để test schema/UI, không đại diện nội dung SGK chính thức."]
+}

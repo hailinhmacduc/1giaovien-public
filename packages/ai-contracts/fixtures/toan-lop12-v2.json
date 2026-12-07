@@ -1,0 +1,151 @@
+{
+  "outline": {
+    "objectives": [
+      { "id": "obj-1", "text": "Viết được phương trình tham số và phương trình chính tắc của đường thẳng trong mặt phẳng tọa độ." },
+      { "id": "obj-2", "text": "Xác định được vị trí tương đối giữa hai đường thẳng dựa vào vectơ chỉ phương." }
+    ],
+    "activities": [
+      {
+        "id": "act-1",
+        "title": "Khởi động",
+        "phase": "khoi_dong",
+        "durationMinutes": 5,
+        "intendedProduct": "Câu trả lời miệng nêu được cách xác định một đường thẳng.",
+        "assessmentMethod": "Quan sát, hỏi đáp"
+      },
+      {
+        "id": "act-2",
+        "title": "Hình thành kiến thức",
+        "phase": "hinh_thanh",
+        "durationMinutes": 10,
+        "intendedProduct": "Phương trình tham số và phương trình chính tắc của đường thẳng được viết đúng.",
+        "assessmentMethod": "Hỏi đáp, sản phẩm học tập"
+      },
+      {
+        "id": "act-3",
+        "title": "Luyện tập",
+        "phase": "luyen_tap",
+        "durationMinutes": 10,
+        "intendedProduct": "Phiếu bài tập viết phương trình đường thẳng hoàn thành.",
+        "assessmentMethod": "Sản phẩm học tập"
+      },
+      {
+        "id": "act-4",
+        "title": "Vận dụng",
+        "phase": "van_dung",
+        "durationMinutes": 15,
+        "intendedProduct": "Lời giải tình huống thực tiễn liên quan đến đường thẳng.",
+        "assessmentMethod": "Hỏi đáp"
+      }
+    ]
+  },
+  "plan": {
+    "schemaVersion": "lesson-plan-v2",
+    "metadata": {
+      "title": "Phương trình đường thẳng trong mặt phẳng tọa độ",
+      "grade": 12,
+      "subject": "Toán",
+      "durationMinutes": 40,
+      "periods": 1,
+      "educationLevel": "upper_secondary",
+      "textbookLabel": "Nguồn minh họa"
+    },
+    "objectives": {
+      "knowledge": [
+        "Nêu được khái niệm vectơ chỉ phương của đường thẳng.",
+        "Viết được phương trình tham số và phương trình chính tắc của đường thẳng."
+      ],
+      "competencies": {
+        "general": [
+          { "name": "Tự chủ và tự học", "text": "Chủ động ôn lại kiến thức về vectơ và tọa độ điểm." },
+          { "name": "Giao tiếp và hợp tác", "text": "Trao đổi, thống nhất cách viết phương trình đường thẳng trong nhóm." }
+        ],
+        "specific": [
+          { "name": "Tư duy và lập luận toán học", "text": "Lập luận các bước xây dựng phương trình đường thẳng từ một điểm và một vectơ chỉ phương." },
+          { "name": "Mô hình hóa toán học", "text": "Chuyển tình huống thực tiễn về đường đi thành phương trình đường thẳng." }
+        ]
+      },
+      "qualities": [
+        { "name": "Chăm chỉ", "text": "Kiên trì hoàn thành các bài tập viết phương trình đường thẳng." },
+        { "name": "Trách nhiệm", "text": "Có trách nhiệm với phần việc được giao trong hoạt động nhóm." }
+      ]
+    },
+    "materials": {
+      "teacher": ["SGK, máy chiếu", "Phiếu học tập"],
+      "students": ["SGK, vở ghi", "Dụng cụ học tập"]
+    },
+    "activities": [
+      {
+        "id": "act-1",
+        "title": "Khởi động",
+        "phase": "khoi_dong",
+        "durationMinutes": 5,
+        "objective": ["Gợi động cơ học tập, huy động kiến thức về vectơ và tọa độ điểm."],
+        "content": ["Tình huống thực tiễn: xác định đường đi của một vật thể chuyển động thẳng."],
+        "product": ["Câu trả lời miệng nêu được cách xác định một đường thẳng."],
+        "organization": {
+          "transfer": ["GV nêu tình huống và đặt câu hỏi gợi mở."],
+          "perform": ["HS suy nghĩ cá nhân, trao đổi cặp đôi."],
+          "report": ["HS phát biểu ý kiến trước lớp."],
+          "conclude": ["GV nhận xét và dẫn vào bài mới."]
+        },
+        "sourceRefs": []
+      },
+      {
+        "id": "act-2",
+        "title": "Hình thành kiến thức",
+        "phase": "hinh_thanh",
+        "durationMinutes": 10,
+        "objective": ["Viết được phương trình tham số và phương trình chính tắc của đường thẳng."],
+        "content": [
+          "Định nghĩa vectơ chỉ phương của đường thẳng.",
+          "Phương trình tham số và phương trình chính tắc của đường thẳng đi qua một điểm với vectơ chỉ phương cho trước."
+        ],
+        "product": ["Phương trình tham số và phương trình chính tắc của đường thẳng được viết đúng."],
+        "organization": {
+          "transfer": ["GV nêu ví dụ và hướng dẫn HS phân tích các thành phần của phương trình."],
+          "perform": ["HS quan sát, thảo luận nhóm và thực hiện viết phương trình theo hướng dẫn."],
+          "report": ["Đại diện nhóm trình bày cách viết phương trình."],
+          "conclude": ["GV chốt kiến thức và công thức tổng quát."]
+        },
+        "sourceRefs": ["src-1"]
+      },
+      {
+        "id": "act-3",
+        "title": "Luyện tập",
+        "phase": "luyen_tap",
+        "durationMinutes": 10,
+        "objective": ["Vận dụng công thức viết phương trình đường thẳng trong các bài tập cụ thể."],
+        "content": ["Bài tập viết phương trình đường thẳng đi qua hai điểm cho trước hoặc qua một điểm với vectơ chỉ phương cho trước."],
+        "product": ["Phiếu bài tập viết phương trình đường thẳng hoàn thành."],
+        "organization": {
+          "transfer": ["GV giao phiếu bài tập theo mức độ."],
+          "perform": ["HS làm bài cá nhân rồi đối chiếu kết quả với bạn."],
+          "report": ["HS trình bày lời giải trên bảng."],
+          "conclude": ["GV nhận xét, sửa lỗi thường gặp."]
+        },
+        "sourceRefs": ["src-1"]
+      },
+      {
+        "id": "act-4",
+        "title": "Vận dụng",
+        "phase": "van_dung",
+        "durationMinutes": 15,
+        "objective": ["Vận dụng kiến thức để giải quyết tình huống thực tiễn."],
+        "content": ["Tình huống thực tiễn liên quan đến đường đi của một vật thể chuyển động thẳng."],
+        "product": ["Lời giải tình huống thực tiễn liên quan đến đường thẳng."],
+        "organization": {
+          "transfer": ["GV nêu tình huống thực tế và yêu cầu HS về nhà giải quyết."],
+          "perform": ["HS vận dụng kiến thức đã học để lập phương trình đường thẳng phù hợp."],
+          "report": ["HS nộp lời giải vào buổi học tiếp theo."],
+          "conclude": ["GV tổng kết bài học và định hướng nội dung tiếp theo."]
+        },
+        "sourceRefs": []
+      }
+    ],
+    "citations": [
+      { "ref": "src-1", "sourceId": "00000000-0000-0000-0000-000000000002", "chunkId": null, "pageStart": null, "pageEnd": null }
+    ],
+    "assumptions": ["Bản mẫu cố định dùng cho gateway giả lập (fake adapter), không đại diện nội dung SGK chính thức."]
+  }
+}

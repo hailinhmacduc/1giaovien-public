@@ -1,0 +1,34 @@
+{
+  "name": "soanday-ai",
+  "private": true,
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/railway-build.mjs",
+    "start": "node scripts/railway-start.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "pnpm -r lint",
+    "dev": "pnpm --filter @soanday/web dev",
+    "worker:dev": "pnpm --filter @soanday/worker dev",
+    "textbook:preflight": "node apps/worker/scripts/textbook-plan-a-preflight.mjs",
+    "textbook:redis-cleanup": "node apps/worker/scripts/textbook-plan-a-preflight.mjs --cleanup-redis-prefix",
+    "textbook:certify": "pnpm --filter @soanday/worker exec tsx scripts/certify-sgk-corpus.ts",
+    "textbook:remediate-native-ocr": "pnpm --filter @soanday/worker exec tsx scripts/remediate-sgk-pages-native-ocr.ts",
+    "textbook:remediate-catalog": "pnpm --filter @soanday/worker exec tsx scripts/remediate-sgk-catalog.ts",
+    "textbook:audit-pdf-page-labels": "pnpm --filter @soanday/worker exec tsx scripts/audit-sgk-pdf-page-labels.ts",
+    "textbook:probe-paddle-layout": "pnpm --filter @soanday/worker exec tsx scripts/probe-sgk-paddle-layout.ts",
+    "textbook:validate-page-visuals": "pnpm --filter @soanday/worker exec tsx scripts/validate-sgk-page-visuals.ts",
+    "db:reset": "pnpm --filter @soanday/db reset",
+    "db:start": "supabase start",
+    "e2e": "pnpm --filter @soanday/web e2e"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}
